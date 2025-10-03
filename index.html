@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あおぞら会 プロジェクト提案制度フロー</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues (Tailwind Sky/Blue) -->
+    <!-- Application Structure Plan: このSPAは、プロジェクト提案制度のプロセスを「提案」「承認」「実行」の3つのフェーズに分割し、分かりやすいフローチャート形式で提示します。中央にフローを配置し、各フェーズで必要なアクションとルールの根拠（要項の条項）を簡潔に併記することで、ルールの透明性と制度の手軽さを強調する。 -->
+    <!-- Visualization & Content Choices: 1. 制度の目的 -> Goal: Inform -> キャッチフレーズとキーメッセージ -> 制度のメリットを端的に伝える。HTML/Tailwindで実装。 2. 提案フロー -> Goal: Organize/Change -> 3ステップのフローチャート -> 提案から承認、実行までのプロセスを段階的に示す。HTML/Tailwindで実装し、アイコンと視覚的なコネクターで流れを強調。 3. 承認の要件 -> Goal: Inform -> 強調ブロック -> 最も重要なルール（承認要件）を明確に示し、総会の代替となる電子投票の仕組みを伝える。これらの選択はすべてNO SVG/Mermaidの制約を遵守している。 -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F8FAFC; 
+        }
+        .flow-icon {
+            font-size: 2.25rem;
+            line-height: 1;
+            width: 4.5rem;
+            height: 4.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background-color: #0EA5E9; /* Sky-500 */
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(2, 132, 199, 0.3), 0 4px 6px -4px rgba(2, 132, 199, 0.3); 
+            margin-bottom: 1rem;
+        }
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+        .flow-connector-line {
+            height: 2px;
+            background-color: #38BDF8; /* Sky-400 */
+            width: 100%;
+            margin: 0 auto;
+        }
+        .rule-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        /* Desktop specific connector */
+        @media (min-width: 768px) {
+            .flow-step-wrapper {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .flow-connector-md {
+                position: absolute;
+                top: 2rem;
+                left: 100%;
+                width: 4rem; 
+                height: 2px;
+                background-color: #38BDF8;
+                z-index: 0; 
+            }
+        }
+        /* Mobile specific spacing */
+        @media (max-width: 767px) {
+            .flow-vertical-connector {
+                margin: 1.5rem auto;
+                height: 2rem;
+                width: 2px;
+                background-color: #38BDF8;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <main class="container mx-auto p-4 md:p-12 max-w-4xl">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-sky-800 mb-4">
+                <span class="text-sky-500">✨</span> あなたの「やりたい」を実現！
+            </h1>
+            <p class="text-xl md:text-2xl font-semibold text-gray-700 mb-6">
+                あおぞら会 プロジェクト提案制度
+            </p>
+            <div class="bg-sky-100 p-4 rounded-xl shadow-inner border-l-4 border-sky-500">
+                <p class="text-lg text-sky-700 font-medium">
+                    役員任せにしない。会員なら誰でも、子どもたちを応援する活動を企画・実行できる、自由で透明な仕組みです。
+                </p>
+                <p class="text-sm text-gray-500 mt-2">（要項 第1条 目的, 第2条 位置づけ）</p>
+            </div>
+        </header>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-12 text-sky-800">💡 実現までの3ステップ・フロー</h2>
+
+            <!-- フローチャート部分: 縦横対応のため、md:grid-cols-3を維持し、flow-step-wrapperのレイアウトを調整 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- STEP 1: 提案 -->
+                <div class="flow-step-wrapper">
+                    <div class="flow-step">
+                        <div class="flow-icon">📝</div>
+                        <h3 class="font-bold text-2xl text-sky-700">1. 提案</h3>
+                        <p class="text-gray-600 mt-2">
+                            会員なら誰でも提案権があります。所定の提案書に「目的・内容」「予算案」「実施方法」を記載し提出します。
+                        </p>
+                        <p class="text-sm mt-3">
+                            <span class="rule-badge bg-blue-100 text-blue-700">必須：見積書2社</span>
+                        </p>
+                        <p class="text-xs text-gray-500 mt-1">（第3条, 第4条）</p>
+                    </div>
+                    <!-- Connector for MD+ -->
+                    <div class="hidden md:block flow-connector-md"></div>
+                </div>
+                
+                <!-- Connector for Mobile -->
+                <div class="md:hidden flow-vertical-connector"></div>
+
+                <!-- STEP 2: 投票・承認 -->
+                <div class="flow-step-wrapper">
+                    <div class="flow-step">
+                        <div class="flow-icon">📱</div>
+                        <h3 class="font-bold text-2xl text-sky-700">2. 承認（電子投票）</h3>
+                        <p class="text-gray-600 mt-2">
+                            総会は行わず、全会員による電子投票で承認を決定します。
+                        </p>
+                        <div class="mt-4 bg-yellow-50 text-yellow-700 p-3 rounded-lg border border-yellow-300">
+                             <p class="font-bold">【承認要件】</p>
+                             <p class="text-sm">① 会員の過半数が投票に参加</p>
+                             <p class="text-sm">② 参加者の<span class="text-xl font-extrabold text-sky-600">3分の2以上</span>が賛成</p>
+                        </div>
+                        
+                        <!-- 投票の意義についての強調ブロックを追加 -->
+                        <div class="mt-4 bg-green-50 text-green-700 p-3 rounded-lg border border-green-300 w-full">
+                             <p class="font-semibold text-base">📢 投票も「応援のボランティア」です</p>
+                             <p class="text-sm mt-1">
+                                 企画や実行が難しくても、投票ボタンを押すだけで「子どもたちを応援する行動」を示せます。
+                             </p>
+                        </div>
+                        <!-- 追加ここまで -->
+                        
+                        <p class="text-xs text-gray-500 mt-1">（第6条, 第7条）</p>
+                    </div>
+                     <!-- Connector for MD+ -->
+                    <div class="hidden md:block flow-connector-md"></div>
+                </div>
+
+                <!-- Connector for Mobile -->
+                <div class="md:hidden flow-vertical-connector"></div>
+
+                <!-- STEP 3: 執行・報告 -->
+                <div class="flow-step-wrapper">
+                    <div class="flow-step">
+                        <div class="flow-icon">✅</div>
+                        <h3 class="font-bold text-2xl text-sky-700">3. 実行と報告</h3>
+                        <p class="text-gray-600 mt-2">
+                            提案者が責任者となりプロジェクトを実行します。承認から1年以内に結果と収支を全会員に報告する義務があります。
+                        </p>
+                         <p class="text-sm mt-3">
+                            <span class="rule-badge bg-red-100 text-red-700">注意：報告不履行は提案資格喪失</span>
+                        </p>
+                        <p class="text-xs text-gray-500 mt-1">（第8条, 第9条, 第10条）</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 制度の必要性セクション: 縦横ともに2列表示を維持 -->
+        <section class="mt-16 text-center">
+            <h2 class="text-2xl font-bold text-sky-700 mb-4">なぜこの制度が必要なの？</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow border-l-4 border-sky-400">
+                    <p class="font-semibold text-lg text-sky-800 mb-2">✅ 活動の公平性と透明性の確保</p>
+                    <p class="text-gray-600 text-sm">役員に負担を集中させず、活動の企画・決定プロセスを全会員の投票によって公平に行います。</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow border-l-4 border-sky-400">
+                    <p class="font-semibold text-lg text-sky-800 mb-2">✅ 「できること」を活かす仕組み</p>
+                    <p class="text-gray-600 text-sm">企画や実行が得意な会員が、強制されることなく、その能力を最大限に発揮できる環境を提供します。</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
